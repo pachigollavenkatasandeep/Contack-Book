@@ -2,11 +2,14 @@
 import React from "react";
 import axios from "axios";
 
+// API base URL - will be set by environment variables in production
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+
 function ContactList({ contacts, onDelete }) {
   const handleDelete = async (id) => {
     if (window.confirm("Are you sure you want to delete this contact?")) {
       try {
-        await axios.delete(`http://localhost:5000/contacts/${id}`);
+        await axios.delete(`${API_BASE_URL}/contacts/${id}`);
         onDelete();
       } catch (error) {
         console.error("Error deleting contact:", error);

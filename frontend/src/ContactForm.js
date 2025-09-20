@@ -1,6 +1,9 @@
 import React, { useState } from "react";
 import axios from "axios";
 
+// API base URL - will be set by environment variables in production
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+
 function ContactForm({ onAdd }) {
   const [form, setForm] = useState({ name: "", email: "", phone: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -135,7 +138,7 @@ function ContactForm({ onAdd }) {
 
     setIsSubmitting(true);
     try {
-      const response = await axios.post("http://localhost:5000/contacts", form);
+      const response = await axios.post(`${API_BASE_URL}/contacts`, form);
       setForm({ name: "", email: "", phone: "" });
       setErrors({});
       setTouched({});

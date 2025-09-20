@@ -5,6 +5,9 @@ import ContactList from "./ContactList";
 import Pagination from "./Pagination";
 import "./App.css";
 
+// API base URL - will be set by environment variables in production
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+
 function App() {
   const [contacts, setContacts] = useState([]);
   const [page, setPage] = useState(1);
@@ -12,7 +15,7 @@ function App() {
   const limit = 5;
 
   const fetchContacts = async () => {
-    const res = await axios.get(`http://localhost:5000/contacts?page=${page}&limit=${limit}`);
+    const res = await axios.get(`${API_BASE_URL}/contacts?page=${page}&limit=${limit}`);
     setContacts(res.data.contacts);
     setTotal(res.data.total);
   };
